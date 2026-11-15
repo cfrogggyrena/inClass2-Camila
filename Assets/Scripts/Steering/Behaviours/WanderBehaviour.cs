@@ -1,52 +1,48 @@
 using UnityEngine;
 
-public class WanderBehaviour : MonoBehaviour
+public class WanderBehaviour : SeekBehaviour
 {
-    public float maxSpeed = 3f;
 
-    public float wanderRadius = 4f;
-    public float wanderDistance = 3f;
-    public float wanderJitter = 1f;
+    public float wanderDistance = 2.0f;
+    public float wanderRadius = 1.0f;
+    public float wanderJitter = 20.0f;
 
-    private Vector3 velocity;
     private Vector3 wanderTarget;
+
 
     void Start()
     {
-        wanderTarget = transform.forward * wanderDistance;
+        //create random positions around the origin
+       float theta = Random.Range(0, Mathf.PI * 2);
+        wanderTarget = new Vector3(wanderRadius * Mathf.Cos(theta), 0.0f, wanderRadius * Mathf.Sin(theta));
     }
 
-    void Update()
+    public override Vector3 CalculateForce()
     {
-        wanderTarget += new Vector3(
-            Random.Range(-1f, 1f) * wanderJitter,
-            0,
-            Random.Range(-1f, 1f) * wanderJitter);
+    
+        //move the point within a small box 
+        float wanderJitterTimeSlice = wanderJitter * Time.deltaTime;
+        wanderTarget = new Vector3(Random.Range(-1.0f, 1.0f) * wanderJitterTimeSlice, 0.0f, Random.Range(-1.0f, 1.0f) * wanderJitterTimeSlice);
 
-        wanderTarget =
-            wanderTarget.normalized * wanderRadius;
+        //normalize the point and put it back on the circle
+        wanderTarget.Normalize();
+        wanderTarget *= wanderRadius;
 
-        Vector3 targetLocal =
-            wanderTarget +
-            transform.forward * wanderDistance;
+        //move the point in local space out by the wander distance
+        target = wanderTarget + new Vector3(0, 0, wanderDistance);
 
-        Vector3 worldTarget =
-            transform.TransformPoint(targetLocal);
+        //move the target to world space in relation to the agent
+        target = steeringAgent.transform.rotation * target + steeringAgent.transform.position;
+        
+        return base.CalculateForce();
+    }
 
-        Vector3 desiredVelocity =
-            (worldTarget - transform.position).normalized
-            * maxSpeed;
+    protected override void OnDrawGizmos()
+    {
+        Vector3 circle = transform.rotation * new Vector3(0, 0, wanderDistance) + transform.position;
+        DebugExtension.DrawCircle(circle, Vector3.up, Color.red, wanderRadius);
 
-        Vector3 steeringForce =
-            desiredVelocity - velocity;
-
-        velocity += steeringForce * Time.deltaTime;
-
-        transform.position += velocity * Time.deltaTime;
-
-        if (velocity.magnitude > 0.1f)
-        {
-            transform.forward = velocity.normalized;
-        }
+        Debug.DrawLine(transform.position, circle, Color.yellow);
+        Debug.DrawLine(transform.position, target, Color.blue);
     }
 }

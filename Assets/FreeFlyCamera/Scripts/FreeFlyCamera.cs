@@ -83,6 +83,11 @@ public class FreeFlyCamera : MonoBehaviour
     private Vector3 _initPosition;
     private Vector3 _initRotation;
 
+    private static bool IsPressed(Keyboard keyboard, Key key)
+    {
+        return keyboard != null && keyboard[key].isPressed;
+    }
+
 #if UNITY_EDITOR
     private void OnValidate()
     {
@@ -101,12 +106,15 @@ public class FreeFlyCamera : MonoBehaviour
     // Apply requested cursor state
     private void SetCursorState()
     {
-        if (Keyboard.current.escapeKey.isPressed)
+        Keyboard keyboard = Keyboard.current;
+        Mouse mouse = Mouse.current;
+
+        if (keyboard != null && keyboard.escapeKey.isPressed)
         {
             Cursor.lockState = _wantedMode = CursorLockMode.None;
         }
 
-        if (Mouse.current.middleButton.isPressed)
+        if (mouse != null && mouse.middleButton.isPressed)
         {
             _wantedMode = CursorLockMode.Locked;
         }
@@ -138,38 +146,41 @@ public class FreeFlyCamera : MonoBehaviour
         if (Cursor.visible)
             return;
 
+        Keyboard keyboard = Keyboard.current;
+        Mouse mouse = Mouse.current;
+
         // Translation
-        if (_enableTranslation)
+        if (_enableTranslation && mouse != null)
         {
-            transform.Translate(Vector3.forward * Mouse.current.scroll.value.y * Time.deltaTime * _translationSpeed);
+            transform.Translate(Vector3.forward * mouse.scroll.ReadValue().y * Time.deltaTime * _translationSpeed);
         }
 
         // Movement
-        if (_enableMovement)
+        if (_enableMovement && keyboard != null)
         {
             Vector3 deltaPosition = Vector3.zero;
             float currentSpeed = _movementSpeed;
 
-            if (Keyboard.current[_boostSpeed].isPressed)
+            if (IsPressed(keyboard, _boostSpeed))
                 currentSpeed = _boostedSpeed;
 
-            if (Keyboard.current.wKey.isPressed)
+            if (keyboard.wKey.isPressed)
                 deltaPosition += transform.forward;
 
-            if (Keyboard.current.sKey.isPressed)
+            if (keyboard.sKey.isPressed)
                 deltaPosition -= transform.forward;
 
-            if (Keyboard.current.aKey.isPressed)
+            if (keyboard.aKey.isPressed)
                 deltaPosition -= transform.right;
 
-            if (Keyboard.current.dKey.isPressed)
+            if (keyboard.dKey.isPressed)
                 deltaPosition += transform.right;
 
-            if (Keyboard.current[_moveUp].isPressed)
-                    deltaPosition += transform.up;
+            if (IsPressed(keyboard, _moveUp))
+                deltaPosition += transform.up;
 
-            if (Keyboard.current[_moveDown].isPressed)
-                    deltaPosition -= transform.up;
+            if (IsPressed(keyboard, _moveDown))
+                deltaPosition -= transform.up;
 
             // Calc acceleration
             CalculateCurrentIncrease(deltaPosition != Vector3.zero);
@@ -178,27 +189,26 @@ public class FreeFlyCamera : MonoBehaviour
         }
 
         // Rotation
-        if (_enableRotation)
+        if (_enableRotation && mouse != null)
         {
-            float yAxis = Mouse.current.delta.ReadValue().y;
-            float xAxis = Mouse.current.delta.ReadValue().x;
+            Vector2 mouseDelta = mouse.delta.ReadValue();
 
             // Pitch
             transform.rotation *= Quaternion.AngleAxis(
-                -yAxis * _mouseSense,
+                -mouseDelta.y * _mouseSense,
                 Vector3.right
             );
 
             // Paw
             transform.rotation = Quaternion.Euler(
                 transform.eulerAngles.x,
-                transform.eulerAngles.y + xAxis * _mouseSense,
+                transform.eulerAngles.y + mouseDelta.x * _mouseSense,
                 transform.eulerAngles.z
             );
         }
 
         // Return to init position
-        if (Keyboard.current[_initPositonButton].isPressed)
+        if (IsPressed(keyboard, _initPositonButton))
         {
             transform.position = _initPosition;
             transform.eulerAngles = _initRotation;

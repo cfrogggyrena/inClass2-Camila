@@ -33,9 +33,11 @@ public class SeekBehaviour : SteeringBehaviourBase
 
     public override Vector3 CalculateForce()
     {
+
+
         CheckMouseInput();
 
-        desiredVelocity = (target - transform.position).normalized;
+        desiredVelocity = (target - transform.position).normalized; 
 
         desiredVelocity = desiredVelocity * steeringAgent.maxSpeed;
 

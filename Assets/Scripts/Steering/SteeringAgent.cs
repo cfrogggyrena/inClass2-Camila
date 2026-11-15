@@ -120,7 +120,7 @@ public class SteeringAgent : MonoBehaviour
             //// TEMP TEST
             //transform.position += velocity * Time.deltaTime;
 
-            if (velocity.magnitude > 0.0f)
+            if (velocity.magnitude > 0.25f)
             {
                 Vector3 vector3 = new Vector3(velocity.x, 0.0f, velocity.z);
                 float angle = Vector3.Angle(transform.forward, vector3);
@@ -136,6 +136,8 @@ public class SteeringAgent : MonoBehaviour
                         Time.deltaTime * angularDampeningTime);
                 }
             }
+            
+            
         }
 
     }
