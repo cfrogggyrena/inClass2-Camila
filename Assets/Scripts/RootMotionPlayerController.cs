@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -71,10 +72,13 @@ public class RootMotionPlayerController : MonoBehaviour
 
     private void OnAnimatorMove()
     {
+
         Vector3 rootMotion = animator.deltaPosition;
 
         rootMotion.y = verticalVelocity * Time.deltaTime;
 
         characterController.Move(rootMotion);
     }
+
+
 }
