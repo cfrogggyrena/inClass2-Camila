@@ -1,0 +1,607 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4708605446781981753
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dd922ae02c94c87a66e46a10a7319b9, type: 3}
+  m_Name: LightControllerBehaviourGraph Blackboard
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
+  AssetID:
+    m_Value0: 7436591061685192561
+    m_Value1: 13341741167079681032
+  m_Variables:
+  - rid: 7850635650945778042
+  - rid: 7850635650945778053
+  - rid: 7850635650945778063
+  - rid: 7850635650945778118
+  m_VersionTimestamp: 639312111283019100
+  m_CommandBuffer:
+    m_Commands: []
+  m_RuntimeBlackboardAsset: {fileID: -259856931131117782}
+  references:
+    version: 2
+    RefIds:
+    - rid: 7850635650945778042
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7850635650945778053
+      type: {class: 'TypedVariableModel`1[[LightEnumStates, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 933719709614485273
+          m_Value1: 16012385999399315430
+        Name: State
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 7850635650945778063
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 14237691121647825393
+          m_Value1: 14220984062736239028
+        Name: WaitTime
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 2
+    - rid: 7850635650945778118
+      type: {class: 'TypedVariableModel`1[[UnityEngine.Light, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 3571600726193535202
+          m_Value1: 10967136340488908302
+        Name: Light
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+--- !u!114 &-3967940204215434338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b27bb6d9a2c8d540a10dff10acc543e, type: 3}
+  m_Name: LightControllerBehaviourGraph Debug Info
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphDebugInfo
+  m_CodeBreakPointsList: []
+--- !u!114 &-259856931131117782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
+  m_Name: LightControllerBehaviourGraph Blackboard
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
+  VersionTimestamp: 639312111283019100
+  AssetID:
+    m_Value0: 7436591061685192561
+    m_Value1: 13341741167079681032
+  m_Blackboard:
+    m_Variables:
+    - rid: 7850635650945778043
+    - rid: 7850635650945778054
+    - rid: 7850635650945778064
+    - rid: 7850635650945778119
+  m_SharedBlackboardVariableGuids: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7850635650945778043
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 7850635650945778054
+      type: {class: 'BlackboardVariable`1[[LightEnumStates, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 933719709614485273
+          m_Value1: 16012385999399315430
+        Name: State
+        m_Value: 0
+    - rid: 7850635650945778064
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14237691121647825393
+          m_Value1: 14220984062736239028
+        Name: WaitTime
+        m_Value: 2
+    - rid: 7850635650945778119
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Light, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3571600726193535202
+          m_Value1: 10967136340488908302
+        Name: Light
+        m_Value: {fileID: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bad8f2220607dac4db5082ff333fafb8, type: 3}
+  m_Name: LightControllerBehaviourGraph
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorAuthoringGraph
+  Blackboard: {fileID: -4708605446781981753}
+  m_Description: 
+  m_Nodes:
+  - rid: 7850635650945778044
+  - rid: 7850635650945778077
+  - rid: 7850635650945778086
+  - rid: 7850635650945778087
+  - rid: 7850635650945778098
+  - rid: 7850635650945778108
+  m_VersionTimestamp: 639312111283677330
+  m_SerializedVersion: 3
+  m_DebugInfo: {fileID: -3967940204215434338}
+  m_RuntimeGraph: {fileID: 4372658314536744010}
+  AssetID:
+    m_Value0: 7436591061685192561
+    m_Value1: 13341741167079681032
+  Story:
+    Story: 
+    StoryVariableNames: []
+    Variables: []
+  m_NodeModelsInfo:
+  - Name: On Start
+    Story: 
+    RuntimeTypeString: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 3335272451348827663
+      m_Value1: 11549843281177505721
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Switch
+    Story: 
+    RuntimeTypeString: Unity.Behavior.SwitchComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 7697158487413557231
+      m_Value1: 14836087705204215232
+    Variables:
+    - Name: EnumVariable
+      Type:
+        m_SerializableType: Unity.Behavior.BlackboardVariable, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: LightWaitState
+    Story: will wait for N seconds then toggle the light
+    RuntimeTypeString: LightWaitStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 7116805996725931590
+      m_Value1: 4476176438705644311
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: ToggleLightState
+    Story: toggle light on or off
+    RuntimeTypeString: ToggleLightStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 7568437359243502235
+      m_Value1: 8632728338350986676
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  m_Blackboards: []
+  m_MainBlackboardAuthoringAsset: {fileID: -4708605446781981753}
+  m_CommandBuffer:
+    m_Commands: []
+  m_SubgraphsInfo: []
+  m_BlackboardMissingManagedRef: 0
+  m_GraphMissingManagedRef: 0
+  m_HasMissingTypeInManagedRef: 0
+  m_EnumDependencyCache:
+    Entries:
+    - EnumTypeId: LightEnumStates, Assembly-CSharp
+      SignatureHash: 9d108d1ed1c62fe01fa1f80b20ed47e7
+  references:
+    version: 2
+    RefIds:
+    - rid: 7850635650945778044
+      type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 0, y: 0}
+        ID:
+          m_Value0: 12354854028612543018
+          m_Value1: 15232933757477643236
+        Parents: []
+        PortModels:
+        - rid: 7850635650945778045
+        NodeType:
+          m_SerializableType: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 3335272451348827663
+          m_Value1: 11549843281177505721
+        m_FieldValues: []
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 7850635650945778045
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778044
+        m_Connections:
+        - rid: 7850635650945778078
+    - rid: 7850635650945778077
+      type: {class: SwitchNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 0.8295208, y: 128.40768}
+        ID:
+          m_Value0: 4983985794434827307
+          m_Value1: 14040359689173289646
+        Parents: []
+        PortModels:
+        - rid: 7850635650945778078
+        - rid: 7850635650945778088
+        - rid: 7850635650945778089
+        NodeType:
+          m_SerializableType: Unity.Behavior.SwitchComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 7697158487413557231
+          m_Value1: 14836087705204215232
+        m_FieldValues:
+        - rid: 7850635650945778080
+        m_Mode: 0
+    - rid: 7850635650945778078
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778077
+        m_Connections:
+        - rid: 7850635650945778045
+    - rid: 7850635650945778080
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: EnumVariable
+        Type:
+          m_SerializableType: System.Enum, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 7850635650945778081
+        LinkedVariable:
+          rid: 7850635650945778085
+    - rid: 7850635650945778081
+      type: {class: 'BlackboardVariable`1[[System.Enum, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+    - rid: 7850635650945778085
+      type: {class: 'TypedVariableModel`1[[LightEnumStates, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 933719709614485273
+          m_Value1: 16012385999399315430
+        Name: State
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 7850635650945778086
+      type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        Position: {x: -230.77379, y: 231.20752}
+        ID:
+          m_Value0: 14454704973951705679
+          m_Value1: 14529731134351350682
+        Parents: []
+        PortModels:
+        - rid: 7850635650945778090
+        - rid: 7850635650945778091
+        ParentNodeID:
+          m_Value0: 4983985794434827307
+          m_Value1: 14040359689173289646
+        PortName: Wait
+        Metadata: 0000000000000000
+    - rid: 7850635650945778087
+      type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        Position: {x: 370.43652, y: 238.40768}
+        ID:
+          m_Value0: 12569023354305102065
+          m_Value1: 16983862134550536776
+        Parents: []
+        PortModels:
+        - rid: 7850635650945778092
+        - rid: 7850635650945778093
+        ParentNodeID:
+          m_Value0: 4983985794434827307
+          m_Value1: 14040359689173289646
+        PortName: Toggle
+        Metadata: 0000000000000001
+    - rid: 7850635650945778088
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: Wait
+        m_PortDataFlowType: 1
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 7850635650945778077
+        m_Connections:
+        - rid: 7850635650945778090
+    - rid: 7850635650945778089
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: Toggle
+        m_PortDataFlowType: 1
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 7850635650945778077
+        m_Connections:
+        - rid: 7850635650945778092
+    - rid: 7850635650945778090
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 7850635650945778086
+        m_Connections:
+        - rid: 7850635650945778088
+    - rid: 7850635650945778091
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778086
+        m_Connections:
+        - rid: 7850635650945778099
+    - rid: 7850635650945778092
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 7850635650945778087
+        m_Connections:
+        - rid: 7850635650945778089
+    - rid: 7850635650945778093
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778087
+        m_Connections:
+        - rid: 7850635650945778109
+    - rid: 7850635650945778098
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -230.90746, y: 372.8925}
+        ID:
+          m_Value0: 18318130388548248569
+          m_Value1: 5679346640352011878
+        Parents: []
+        PortModels:
+        - rid: 7850635650945778099
+        - rid: 7850635650945778100
+        NodeType:
+          m_SerializableType: LightWaitStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 7116805996725931590
+          m_Value1: 4476176438705644311
+        m_FieldValues: []
+    - rid: 7850635650945778099
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778098
+        m_Connections:
+        - rid: 7850635650945778091
+    - rid: 7850635650945778100
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778098
+        m_Connections: []
+    - rid: 7850635650945778108
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 370.9656, y: 393.98996}
+        ID:
+          m_Value0: 6968183731794179816
+          m_Value1: 236855500211560485
+        Parents: []
+        PortModels:
+        - rid: 7850635650945778109
+        - rid: 7850635650945778110
+        NodeType:
+          m_SerializableType: ToggleLightStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 7568437359243502235
+          m_Value1: 8632728338350986676
+        m_FieldValues: []
+    - rid: 7850635650945778109
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778108
+        m_Connections:
+        - rid: 7850635650945778093
+    - rid: 7850635650945778110
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7850635650945778108
+        m_Connections: []
+--- !u!114 &4372658314536744010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db920e62f70f420bb33c771449926fa4, type: 3}
+  m_Name: LightControllerBehaviourGraph
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraph
+  Graphs:
+  - rid: 7850635650945778046
+  m_DebugInfo: {fileID: -3967940204215434338}
+  m_WasCompileWithPlaceholderNode: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7850635650945778046
+      type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        AuthoringAssetID:
+          m_Value0: 7436591061685192561
+          m_Value1: 13341741167079681032
+        m_DebugInfo: {fileID: -3967940204215434338}
+        BlackboardReference:
+          rid: 7850635650945778047
+        BlackboardGroupReferences: []
+        Root:
+          rid: 7850635650945778155
+        m_VersionTimestamp: 639312111283677330
+    - rid: 7850635650945778047
+      type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Blackboard:
+          rid: 7850635650945778049
+        m_Source: {fileID: -259856931131117782}
+    - rid: 7850635650945778049
+      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Variables:
+        - rid: 7850635650945778157
+        - rid: 7850635650945778158
+        - rid: 7850635650945778159
+        - rid: 7850635650945778160
+    - rid: 7850635650945778155
+      type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 12354854028612543018
+          m_Value1: 15232933757477643236
+        Graph:
+          rid: 7850635650945778046
+        m_Parent:
+          rid: -2
+        m_Child:
+          rid: 7850635650945778156
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 7850635650945778156
+      type: {class: SwitchComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 4983985794434827307
+          m_Value1: 14040359689173289646
+        Graph:
+          rid: 7850635650945778046
+        m_Parent:
+          rid: 7850635650945778155
+        m_Children:
+        - rid: 7850635650945778161
+        - rid: 7850635650945778162
+        m_RegisteredObservers: []
+        EnumVariable:
+          rid: 7850635650945778158
+    - rid: 7850635650945778157
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 7850635650945778158
+      type: {class: 'BlackboardVariable`1[[LightEnumStates, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 933719709614485273
+          m_Value1: 16012385999399315430
+        Name: State
+        m_Value: 0
+    - rid: 7850635650945778159
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14237691121647825393
+          m_Value1: 14220984062736239028
+        Name: WaitTime
+        m_Value: 2
+    - rid: 7850635650945778160
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Light, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3571600726193535202
+          m_Value1: 10967136340488908302
+        Name: Light
+        m_Value: {fileID: 0}
+    - rid: 7850635650945778161
+      type: {class: LightWaitStateAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 18318130388548248569
+          m_Value1: 5679346640352011878
+        Graph:
+          rid: 7850635650945778046
+        m_Parent:
+          rid: 7850635650945778156
+    - rid: 7850635650945778162
+      type: {class: ToggleLightStateAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 6968183731794179816
+          m_Value1: 236855500211560485
+        Graph:
+          rid: 7850635650945778046
+        m_Parent:
+          rid: 7850635650945778156
