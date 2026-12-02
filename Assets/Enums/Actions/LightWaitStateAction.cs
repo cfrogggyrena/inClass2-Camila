@@ -25,7 +25,7 @@ public partial class LightWaitStateAction : Action
     protected override Status OnStart()
     {
         behaviorGraphAgent = GameObject.GetComponent<BehaviorGraphAgent>();
-        behaviorGraphAgent.BlackboardReference.GetVariable<LightEnumStates>("LightState", out state);
+        behaviorGraphAgent.BlackboardReference.GetVariable<LightEnumStates>("State", out state);
         behaviorGraphAgent.BlackboardReference.GetVariable<float>("WaitTime", out waitTime);
         if(currentTime <= 0.0f)
         {
