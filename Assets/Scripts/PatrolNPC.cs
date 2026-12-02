@@ -8,9 +8,13 @@ public class PatrolNPC : MonoBehaviour
     private NavMeshAgent agent;
     private int currentWaypoint = 0;
 
+    //animation stuff
+    private Animator animator;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponent<Animator>(); //get animator
 
         if (waypoints.Length > 0)
         {
@@ -20,8 +24,10 @@ public class PatrolNPC : MonoBehaviour
 
     void Update()
     {
-        if (waypoints.Length == 0)
-            return;
+        // if (waypoints.Length == 0)
+        //     return;
+        float speed = agent.velocity.magnitude;
+        animator.SetFloat("Speed", speed); //set the speed parameter in the animator
 
         if (!agent.pathPending &&
             agent.remainingDistance <= agent.stoppingDistance)
