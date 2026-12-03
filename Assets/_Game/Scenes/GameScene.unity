@@ -1785,19 +1785,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1232567083}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.998617
+      value: 15.677753
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.07000031
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 14.47819
+      value: 23.28614
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1805,15 +1805,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1885,7 +1885,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 0.2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -1893,6 +1893,11 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!4 &215721313 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8895da548e96e4225b971ec61d5aec96, type: 3}
+  m_PrefabInstance: {fileID: 215721309}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &215721315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85918,6 +85923,7 @@ Transform:
   - {fileID: 1095798978}
   - {fileID: 1707776473}
   - {fileID: 950676947}
+  - {fileID: 215721313}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1278002621
@@ -165024,4 +165030,3 @@ SceneRoots:
   - {fileID: 1308380243}
   - {fileID: 609502700}
   - {fileID: 427835372}
-  - {fileID: 215721309}
