@@ -1,77 +1,51 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Unity.Behavior;
 
+[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(Animator))]
 public class NPCController : MonoBehaviour
 {
-    [Header("Patrol")]
-    public Transform[] waypoints;
+    public NavMeshAgent Agent { get; private set; }
+    public Animator Animator { get; private set; }
 
-    [HideInInspector]
-    public int currentWaypoint;
+    [SerializeField]
+    private float turnSpeed = 8f;
 
-    private NavMeshAgent agent;
-    private Animator animator;
-
-    void Awake()
+    private void Awake()
     {
-        agent = GetComponent<NavMeshAgent>();
-        animator = GetComponent<Animator>();
+        Agent = GetComponent<NavMeshAgent>();
+        Animator = GetComponent<Animator>();
 
-        agent.updatePosition = false;
+        Agent.updatePosition = false;
+        Agent.updateRotation = false;
     }
 
-    void Update()
+    private void Update()
     {
-        animator.SetFloat(
-            "Speed",
-            agent.velocity.magnitude
-        );
+        Vector3 velocity = Agent.desiredVelocity;
+
+        Animator.SetFloat("Speed", velocity.magnitude);
+
+        if (velocity.sqrMagnitude > 0.01f)
+        {
+            Quaternion target =
+                Quaternion.LookRotation(velocity);
+
+            transform.rotation =
+                Quaternion.Slerp(
+                    transform.rotation,
+                    target,
+                    turnSpeed * Time.deltaTime);
+        }
     }
 
-    void OnAnimatorMove()
+    private void OnAnimatorMove()
     {
         transform.position =
-            animator.rootPosition;
+            Animator.rootPosition;
 
-        agent.nextPosition =
+        Agent.nextPosition =
             transform.position;
-    }
-
-    public void MoveToCurrentWaypoint()
-    {
-        if (waypoints.Length == 0)
-            return;
-
-        agent.SetDestination(
-            waypoints[currentWaypoint].position
-        );
-    }
-
-    public bool ReachedWaypoint()
-    {
-        if (agent.pathPending)
-            return false;
-
-        return agent.remainingDistance <=
-               agent.stoppingDistance;
-    }
-
-    public bool IsLastWaypoint()
-    {
-        return currentWaypoint ==
-               waypoints.Length - 1;
-    }
-
-    public void AdvanceWaypoint()
-    {
-        currentWaypoint++;
-
-        if (currentWaypoint >= waypoints.Length)
-            currentWaypoint = 0;
-    }
-
-    public void ResetWaypoint()
-    {
-        currentWaypoint = 0;
     }
 }
